@@ -10,6 +10,45 @@ const JobMatcher = () => {
     const [error, setError] = useState(null);
 
     const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/analyze-match";
+    const ADAPTER_WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/adapter-cv";
+    const [isOptimizing, setIsOptimizing] = useState(false);
+
+    const handleGenerateOptimizedCV = async () => {
+        setIsOptimizing(true);
+        try {
+            const response = await fetch(ADAPTER_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    cvData: data,
+                    jobDescription: jobDescription
+                })
+            });
+
+            if (!response.ok) throw new Error("Erreur lors de la génération du CV optimisé");
+
+            // Handle Blob response (PDF)
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+
+            // Trigger download
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `CV_Optimise_${data.nom || 'Candidat'}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            alert("Votre CV optimisé a été téléchargé ! 🚀");
+
+        } catch (err) {
+            console.error("Erreur optimisation:", err);
+            alert("Impossible de générer le CV optimisé. Vérifiez le workflow n8n.");
+        } finally {
+            setIsOptimizing(false);
+        }
+    };
 
     const handleAnalyze = async () => {
         if (!jobDescription || jobDescription.length < 50) {
@@ -209,6 +248,40 @@ const JobMatcher = () => {
                             ))}
                         </ul>
                     </div>
+
+                    {/* OPTIMIZED CV BUTTON */}
+                    <button
+                        type="button"
+                        onClick={handleGenerateOptimizedCV}
+                        disabled={isOptimizing}
+                        className="btn btn-primary"
+                        style={{
+                            width: '100%',
+                            background: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
+                            border: 'none',
+                            padding: '1rem',
+                            fontSize: '1rem',
+                            fontWeight: 'bold',
+                            boxShadow: '0 4px 15px rgba(139, 92, 246, 0.4)',
+                            animation: 'pulse 2s infinite',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.5rem',
+                            cursor: isOptimizing ? 'wait' : 'pointer'
+                        }}
+                    >
+                        {isOptimizing ? (
+                            <>
+                                <Loader2 size={18} className="animate-spin" />
+                                Génération de la version optimisée...
+                            </>
+                        ) : (
+                            <>
+                                🚀 Télécharger mon CV Optimisé pour ce poste
+                            </>
+                        )}
+                    </button>
                 </div>
             )}
         </div>
