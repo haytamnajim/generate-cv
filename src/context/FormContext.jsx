@@ -61,7 +61,7 @@ export const FormProvider = ({ children }) => {
         try {
             console.log("Submitting data:", data);
             // Webhook URL for n8n
-            const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/cv-generator-endpoint";
+            const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook/cv-generator-endpoint";
 
             // Format data for n8n
             const formattedData = {

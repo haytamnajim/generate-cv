@@ -5,7 +5,7 @@ import fetch from 'node-fetch'; // Try utilizing node-fetch if available, or nat
 // Given "type": "module" in package.json, native globalThis.fetch is likely available in Node 18+.
 // If not, we'll use a simple https request.
 
-const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/generer-cv";
+const WEBHOOK_URL = "://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/generer-cvhttps";
 
 const sampleData = {
     prenom: "Jean",
