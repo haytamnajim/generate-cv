@@ -5,7 +5,7 @@ const AIAssistantButton = ({ textToImprove, onImprove, fieldLabel }) => {
     const [isLoading, setIsLoading] = useState(false);
 
     // ⚠️ REMPLACEZ CETTE URL PAR VOTRE VRAI WEBHOOK N8N
-    const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook/improve-text";
+    const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/improve-text";
 
     const handleImprove = async () => {
         if (!textToImprove || textToImprove.length < 10) {

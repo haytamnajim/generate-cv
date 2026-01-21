@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useFormContext } from '../../context/FormContext';
+import JobMatcher from '../UI/JobMatcher';
 
 const Step7Review = () => {
     const { data, updateData, prevStep, submitForm } = useFormContext();
@@ -50,6 +51,9 @@ const Step7Review = () => {
                 <div style={{ marginTop: '0.5rem' }}>
                     <strong>Formations :</strong> {data.education.length}
                 </div>
+
+                {/* Job Match Analysis */}
+                <JobMatcher />
 
                 <div className="form-group" style={{ marginBottom: '2rem' }}>
                     <label className="label">Modèle de CV</label>

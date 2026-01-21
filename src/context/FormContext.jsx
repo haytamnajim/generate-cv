@@ -61,14 +61,14 @@ export const FormProvider = ({ children }) => {
         try {
             console.log("Submitting data:", data);
             // Webhook URL for n8n
-            const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook/cv-generator-endpoint";
+            const WEBHOOK_URL = "https://primary-needlessly-dinosaur.ngrok-free.app/webhook-test/cv-generator-endpoint";
 
             // Format data for n8n
             const formattedData = {
                 name: `${data.prenom} ${data.nom}`,
                 email: data.email,
                 phone: data.telephone,
-                photo: data.photoBase64,
+                photo: data.photoBase64 || "",
                 summary: data.resume,
                 location: data.localisation,
                 position: data.poste,
@@ -117,6 +117,30 @@ export const FormProvider = ({ children }) => {
         }
     };
 
+    const resetForm = () => {
+        const initialData = {
+            photoBase64: "",
+            prenom: "",
+            nom: "",
+            email: "",
+            telephone: "",
+            localisation: "",
+            poste: "",
+            resume: "",
+            experiences: [],
+            education: [],
+            competences: [],
+            langues: [],
+            projets: [],
+            template: "modern"
+        };
+        setData(initialData);
+        setCurrentStep(1);
+        setPdfUrl(null);
+        localStorage.removeItem('cv_form_data');
+        localStorage.removeItem('cv_form_step');
+    };
+
     return (
         <FormContext.Provider value={{
             data,
@@ -127,7 +151,8 @@ export const FormProvider = ({ children }) => {
             updateData,
             nextStep,
             prevStep,
-            submitForm
+            submitForm,
+            resetForm
         }}>
             {children}
         </FormContext.Provider>

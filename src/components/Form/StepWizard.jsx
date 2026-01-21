@@ -14,7 +14,7 @@ import Step6Projects from './Step6Projects';
 import Step7Review from './Step7Review';
 
 const StepWizard = () => {
-    const { currentStep, isSubmitting, pdfUrl } = useFormContext();
+    const { currentStep, isSubmitting, pdfUrl, resetForm } = useFormContext();
 
     if (pdfUrl) {
         return <Step8Preview />;
@@ -37,9 +37,23 @@ const StepWizard = () => {
     return (
         <div>
             {isSubmitting && <LoadingScreen />}
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
+                <button
+                    onClick={() => {
+                        if (window.confirm('Voulez-vous vraiment effacer tout et recommencer ?')) {
+                            resetForm();
+                        }
+                    }}
+                    style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline' }}
+                >
+                    Recommencer à zéro
+                </button>
+            </div>
+
             <ProgressBar />
             {renderStep()}
-        </div>
+        </div >
     );
 };
 
